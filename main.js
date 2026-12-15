@@ -148,6 +148,7 @@
       const st = face.style; st.position = 'relative'; st.inset = 'auto'; st.height = 'auto';
       const h = face.offsetHeight; st.position = st.inset = st.height = ''; return h;
     };
+    const backShows = (pt) => getComputedStyle(pt.backMedia).display !== 'none';   // en celular el reverso va sin escena
     const fit = () => {                                    // todas las tarjetas del alto de la cara más alta
       deck.style.removeProperty('--card-h');
       cards.forEach((c) => { c.style.height = 'auto'; });
@@ -155,8 +156,9 @@
       parts.forEach((pt, i) => {
         const inBack = cards[i].classList.contains('is-flipped');
         pt.frontMedia.appendChild(pt.scene); h = Math.max(h, measureFace(pt.front));
-        pt.backMedia.appendChild(pt.scene);  h = Math.max(h, measureFace(pt.back));
-        (inBack ? pt.backMedia : pt.frontMedia).appendChild(pt.scene);
+        if (backShows(pt)) pt.backMedia.appendChild(pt.scene);
+        h = Math.max(h, measureFace(pt.back));
+        (inBack && backShows(pt) ? pt.backMedia : pt.frontMedia).appendChild(pt.scene);
       });
       cards.forEach((c) => { c.style.height = ''; });
       deck.style.setProperty('--card-h', h + 'px');
@@ -170,7 +172,7 @@
       pt.back.setAttribute('aria-hidden', on ? 'false' : 'true');
       pt.buttons[0].setAttribute('aria-expanded', on ? 'true' : 'false');
       // la escena cambia de cara justo cuando la tarjeta queda de canto (mitad del giro)
-      setTimeout(() => (on ? pt.backMedia : pt.frontMedia).appendChild(pt.scene), reduce ? 0 : 380);
+      setTimeout(() => (on && backShows(pt) ? pt.backMedia : pt.frontMedia).appendChild(pt.scene), reduce ? 0 : 380);
       if (on) setTimeout(() => pt.buttons[1].focus({ preventScroll: true }), reduce ? 0 : 760);
     };
     const runScenes = () => cards.forEach((c, i) =>
@@ -227,7 +229,19 @@
     ticks.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.go))));
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { deckVisible = e.isIntersecting; runScenes(); }, { threshold: 0.2 }).observe(deck);
+      let nudged = false;
+      const deckIo = new IntersectionObserver(([e]) => {
+        deckVisible = e.isIntersecting; runScenes();
+        // En pantallas táctiles, la primera vez que aparece el mazo la tarjeta se asoma hacia el lado:
+        // muestra que se puede deslizar sin tener que leer la indicación.
+        if (e.isIntersecting && !nudged && !reduce && matchMedia('(hover: none)').matches && cards[active].animate) {
+          nudged = true;
+          setTimeout(() => cards[active].animate(
+            [{ transform: 'none' }, { transform: 'translateX(-26px) rotate(-1.5deg)', offset: 0.35 }, { transform: 'translateX(6px)', offset: 0.7 }, { transform: 'none' }],
+            { duration: 900, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' }), 650);
+        }
+      }, { threshold: 0.6 });
+      deckIo.observe(deck);
     } else { deckVisible = true; }
 
     fit(); render();
