@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Notas internas y configuración local (no se publican)
+CLAUDE.md
+.claude/
+assets/LEEME.txt

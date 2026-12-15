@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV Elias Guajardo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<!--
+  Versión PÚBLICA del CV (fuente). Se exporta a assets/cv-elias-guajardo.pdf con:
+  msedge --headless=new --no-pdf-header-footer --print-to-pdf=assets/cv-elias-guajardo.pdf cv/cv-publico.html
+  No incluir: teléfono, direcciones, fecha de nacimiento ni datos de salud.
+-->
+<style>
+  :root {
+    --ink: #16202B; --ink-2: #3B4756; --muted: #5A6573; --rule: #CDD5DE;
+    --accent: #1D4ED8; --paper: #FFFFFF;
+    --font: "Archivo", system-ui, sans-serif;
+  }
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 9.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); text-decoration: none; }
+
+  header { padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  h1 { font-size: 28pt; font-weight: 800; font-stretch: 72%; line-height: 1; letter-spacing: -0.01em; }
+  .role { margin-top: 4px; font-size: 11pt; font-weight: 600; color: var(--ink-2); }
+  .contact { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 9pt; }
+  .contact span { color: var(--muted); }
+
+  section { margin-top: 13px; }
+  h2 { font-size: 11.5pt; font-weight: 800; font-stretch: 86%; color: var(--accent); padding-bottom: 3px; margin-bottom: 7px; border-bottom: 1px solid var(--rule); }
+  .item { break-inside: avoid; }
+  .item + .item { margin-top: 9px; }
+  .item-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  h3 { font-size: 10.4pt; font-weight: 700; font-stretch: 86%; }
+  .when { flex: 0 0 auto; font-size: 8.8pt; font-weight: 600; color: var(--muted); }
+  .org { font-weight: 600; color: var(--ink-2); }
+  .note { font-size: 8.8pt; color: var(--muted); }
+  ul { margin: 4px 0 0; padding-left: 15px; }
+  li + li { margin-top: 2px; }
+  .lead { color: var(--ink-2); }
+
+  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Elias Javier Guajardo Sanzana</h1>
+  <p class="role">Ingeniero en Automatización y Robótica, Licenciado en Ingeniería (UNAB)</p>
+  <p class="contact">
+    <a href="mailto:elias.sanzana@protonmail.com">elias.sanzana@protonmail.com</a>
+    <a href="https://www.linkedin.com/in/elias-guajardo-06380030a/">linkedin.com/in/elias-guajardo-06380030a</a>
+    <a href="https://github.com/e-guajardo-s">github.com/e-guajardo-s</a>
+    <span>Santiago, Chile</span>
+  </p>
+</header>
+
+<section>
+  <h2>Perfil profesional</h2>
+  <p class="lead">Ingeniero en Automatización y Robótica con experiencia laboral activa desde antes de titularme. Mi perfil se define por la convergencia IT/OT: integro hardware industrial de campo con software y nube en un mismo flujo, y trabajo el ciclo completo de un proyecto, desde el terreno hasta la plataforma. Busco aportar en proyectos donde la automatización inteligente genere impacto en productividad, seguridad y continuidad operacional, en especial en automatización industrial, minería y visión artificial.</p>
+</section>
+
+<section>
+  <h2>Experiencia profesional</h2>
+  <div class="item">
+    <div class="item-head"><h3>Desarrollador de Soluciones Tecnológicas</h3><p class="when">dic. 2025 – presente</p></div>
+    <p class="org">CJ Traffic Chile SpA, Santiago</p>
+    <p class="note">Desde oct. 2025 como práctica laboral temprana.</p>
+    <ul>
+      <li>Diseño, despliegue y mantención de una plataforma IIoT de extremo a extremo para infraestructura crítica: desde la adquisición de datos en terreno hasta el procesamiento en la nube y la visualización en tiempo real.</li>
+      <li>Implementación de flotas de gateways celulares sobre NarrowBand y M2M, con reconexión automática y envío de datos por MQTT cifrado sobre TLS.</li>
+      <li>Plataforma web y app móvil de monitoreo de semáforos: estado por cruce en mapa, alertas automáticas, tickets y seguimiento del técnico en terreno.</li>
+      <li>Entrenamiento y puesta en marcha de modelos de visión artificial para intersecciones viales.</li>
+      <li>Acceso remoto seguro (VPN y enlace 4G) a controladores de tránsito en regiones desde la central de operaciones.</li>
+      <li>Intranet con trazabilidad de proyectos, integrada con el ERP de la empresa.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><h3>Latam Coder</h3><p class="when">jun. 2025 – presente</p></div>
+    <p class="org">Outlier, freelance remoto</p>
+    <ul><li>Desarrollo y evaluación de código para el entrenamiento de modelos de lenguaje (LLMs).</li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>Formación</h2>
+  <div class="item">
+    <div class="item-head"><h3>Ingeniería en Automatización y Robótica, Licenciado en Ingeniería</h3><p class="when">2023 – 2026, titulado</p></div>
+    <p class="org">Universidad Andrés Bello, Santiago</p>
+    <p class="note">Tesis: Sensorización de intersecciones semaforizadas mediante visión artificial en el borde: espiras virtuales, demanda peatonal y llamadas de emergencia.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><h3>Certificaciones</h3></div>
+    <ul>
+      <li>Inglés B1, TOEIC Bridge® Listening and Reading (ETS).</li>
+      <li>Big Data: el impacto de los datos masivos en la sociedad actual, Universitat Autònoma de Barcelona (Coursera, 2026).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Proyectos destacados</h2>
+  <div class="item">
+    <div class="item-head"><h3>Semáforo con visión artificial (proyecto de título)</h3><p class="when">2026</p></div>
+    <p>Nodo de visión artificial en el borde (YOLO26s, ByteTrack y TensorRT en NVIDIA Jetson Orin Nano Super) que genera demandas vehiculares, peatonales y llamadas de emergencia (Hurry Call) sobre las entradas de un controlador Siemens ST950, sin modificar su lógica ni su firmware. Validado en banco de ensayo: mAP50 de 0,853 en seis clases viales, 69 cuadros por segundo con detección y seguimiento, y cero mensajes perdidos ante un corte del enlace de 3 minutos.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><h3>Gemelo digital de una celda robótica para minería</h3></div>
+    <p>Celda completa modelada en ABB RobotStudio: robot ABB IRB 660 con gripper para sacos que despaletiza sacos de cal, los vacía en un rompesacos y deja la bolsa vacía en un depósito; incluye controlador IRC5, tablero de fuerza y control, transportadores y cerco de seguridad. Basado en un caso real de una planta de reactivos.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><h3>Clasificación de tumores cerebrales en MRI</h3></div>
+    <p>Red VGG-16 con transfer learning y mapas Grad-CAM para explicar cada predicción, empaquetada en una aplicación de escritorio.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><h3>Servicio de diseño e impresión 3D</h3></div>
+    <p>Medición, diseño en CAD e impresión de piezas a medida para empresas, incluidas del rubro minero.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Competencias técnicas</h2>
+  <dl class="skills">
+    <dt>Automatización y control</dt><dd>PLC Siemens, SCADA y HMI (Ignition Designer), Node-RED, controladores de tránsito Siemens ST950</dd>
+    <dt>Robótica</dt><dd>ABB RobotStudio, RAPID, gemelos digitales, diseño de celdas y grippers</dd>
+    <dt>IIoT y redes</dt><dd>Gateways Teltonika, NB-IoT y M2M, LTE/4G, MQTT 5 con TLS, AWS IoT Core, acceso remoto seguro a campo (VPN), SSH</dd>
+    <dt>Edge e IA</dt><dd>NVIDIA Jetson, TensorRT, YOLO, ByteTrack, OpenCV, TensorFlow, CNN y transfer learning, Linux embebido, microcontroladores</dd>
+    <dt>Software, datos y nube</dt><dd>Python, JavaScript, React, Node.js, PostgreSQL, MongoDB (NoSQL), AWS (EC2, S3, CloudFront), GitHub Actions (CI/CD), WebSocket, Excel avanzado, Power BI, desarrollo asistido por IA (Claude Code)</dd>
+    <dt>Diseño y hardware</dt><dd>Planos y normas eléctricas chilenas, electrónica análoga y digital, modelado 3D paramétrico, impresión 3D</dd>
+    <dt>Idiomas</dt><dd>Español nativo, inglés B1 certificado</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Información adicional</h2>
+  <div class="two">
+    <p><strong>Disponibilidad:</strong> inmediata; presencial, híbrida, terreno o faena.</p>
+    <p><strong>Licencia de conducir:</strong> clase B.</p>
+  </div>
+</section>
+
+</body>
+</html>
